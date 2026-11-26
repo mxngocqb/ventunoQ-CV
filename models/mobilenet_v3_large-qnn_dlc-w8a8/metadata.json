@@ -1,0 +1,63 @@
+{
+  "aihm_version": "0.1.dev1+gbb8501698",
+  "model_id": "mobilenet_v3_large",
+  "model_name": "MobileNet-v3-Large",
+  "runtime": "RUNTIME_QNN_DLC",
+  "precision": "PRECISION_W8A8",
+  "tool_versions": {
+    "qairt": "2.51.0.260929181845"
+  },
+  "model_files": [
+    {
+      "filename": "mobilenet_v3_large.dlc",
+      "inputs": [
+        {
+          "name": "image_tensor",
+          "shape": [
+            1,
+            224,
+            224,
+            3
+          ],
+          "dtype": "DTYPE_UINT8",
+          "quantization_parameters": {
+            "scale": 0.003918204456567764
+          },
+          "value_range": {
+            "double_r": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "io_type": "IO_TYPE_IMAGE",
+          "image_metadata": {
+            "color_format": "COLOR_FORMAT_RGB"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "class_logits",
+          "shape": [
+            1,
+            1000
+          ],
+          "dtype": "DTYPE_UINT8",
+          "quantization_parameters": {
+            "scale": 0.17330758273601532,
+            "zero_point": 102
+          },
+          "io_type": "IO_TYPE_TENSOR",
+          "labels_file": "imagenet_labels.txt"
+        }
+      ]
+    }
+  ],
+  "supplementary_files": [
+    {
+      "filename": "labels.txt",
+      "description": "Mapping of model prediction indices -> string labels."
+    }
+  ],
+  "use_case": "MODEL_USE_CASE_IMAGE_CLASSIFICATION"
+}

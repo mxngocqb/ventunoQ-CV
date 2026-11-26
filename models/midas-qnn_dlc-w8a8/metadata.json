@@ -1,0 +1,59 @@
+{
+  "aihm_version": "0.1.dev1+gbb8501698",
+  "model_id": "midas",
+  "model_name": "Midas-V2",
+  "runtime": "RUNTIME_QNN_DLC",
+  "precision": "PRECISION_W8A8",
+  "tool_versions": {
+    "qairt": "2.51.0.260929181845"
+  },
+  "model_files": [
+    {
+      "filename": "midas.dlc",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            256,
+            256,
+            3
+          ],
+          "dtype": "DTYPE_UINT8",
+          "quantization_parameters": {
+            "scale": 0.00487531116232276,
+            "zero_point": 24
+          },
+          "value_range": {
+            "double_r": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "io_type": "IO_TYPE_IMAGE",
+          "image_metadata": {
+            "color_format": "COLOR_FORMAT_RGB"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth_estimates",
+          "shape": [
+            1,
+            256,
+            256,
+            1
+          ],
+          "dtype": "DTYPE_UINT8",
+          "quantization_parameters": {
+            "scale": 6.512508392333984
+          },
+          "description": "Monocular depth map",
+          "io_type": "IO_TYPE_TENSOR"
+        }
+      ]
+    }
+  ],
+  "use_case": "MODEL_USE_CASE_DEPTH_ESTIMATION"
+}
